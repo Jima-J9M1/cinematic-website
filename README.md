@@ -1,84 +1,46 @@
-# Front-End Developer Trial Task: Immersive Cinematic UI
+# Getting Started with Create React App
 
-## Objective
-Your goal is to showcase your ability to build a modern, non-standard, and interactive user interface. We want to see your problem-solving skills and your eye for detail in creating polished, engaging web experiences.
+This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
 
-## The Task
-Reproduce the core user interface and scroll-driven experience of this cinematic website:
-**[https://wakanda-forever-master.dogstudio-dev.co/zerolimits](https://wakanda-forever-master.dogstudio-dev.co/zerolimits)**
+## Available Scripts
 
-Your solution should be as close as possible to the original in terms of layout, typography, and animations.
+In the project directory, you can run:
 
-## The Creative Challenge (Replacing the 3D)
-The original site is built around a complex 3D animation. **You are not required to replicate the 3D model.**
+### `npm start`
 
-Instead, we want you to creatively replace it with a solution that maintains the site's immersive and cinematic feel. This is where you can demonstrate your problem-solving skills. Some ideas include:
+Runs the app in the development mode.\
+Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
 
-*   A high-quality, looping video background (AI-generated or stock).
-*   An abstract generative animation using CSS, Canvas, or WebGL (e.g., particles, shaders).
-*   A clever parallax effect with 2D image layers.
-*   Any other creative solution you think fits the aesthetic.
+The page will reload if you make edits.\
+You will also see any lint errors in the console.
 
-## Key Areas to Focus On
+### `npm test`
 
-*   **Scroll-driven Animations:** The synchronization of scrolling with element transitions (fade, move, scale) is the most critical aspect.
-*   **Layout & Typography:** Match the visual structure, font styles, and spacing.
-*   **Performance:** The experience should be smooth and responsive.
-*   **Overall Atmosphere:** Capture the "feel" of the original site.
+Launches the test runner in the interactive watch mode.\
+See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
 
-## Technical Requirements
+### `npm run build`
 
-*   You are free to use any modern front-end framework (React, Vue, Svelte) or vanilla JavaScript.
-*   Animation libraries like GSAP, Framer Motion, or ScrollTrigger are encouraged.
-*   The code must be your own.
+Builds the app for production to the `build` folder.\
+It correctly bundles React in production mode and optimizes the build for the best performance.
 
-## Deliverables
+The build is minified and the filenames include the hashes.\
+Your app is ready to be deployed!
 
-1.  **Source Code:** Commit all your final source code to this repository.
-2.  **Live Deployment:** Add the link to your live, deployed solution in the `report.md` file.
+See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
 
-### Video Walkthrough
+### `npm run eject`
 
-The video walkthrough is a crucial part of your submission. It's your opportunity to showcase not just the final product, but also your thought process, problem-solving skills, and technical decisions. Think of it as a brief presentation to our team.
+**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
 
----
+If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
 
-#### Guidelines & Tools
+Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
 
-  **Length:** Please keep the video concise, around **3-5 minutes with your voice explanations of the process**.
-  **Recording Software:** You can use any screen recording tool you are comfortable with. Free and popular options include **OBS Studio**, **Bandicam**, **Loom**, or the built-in recorders in Windows (Win+G) and macOS (Cmd+Shift+5).
-  **Video Hosting:** Please provide shared access to the video link on Google Drive.
-    > ❗ **Important:** Please do not send the video file as an email attachment. You must commit it to your repository.
-  **Focus:** We value clarity and substance over production quality. A simple screen recording with clear audio is perfect.
+You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
 
----
+## Learn More
 
-#### What to Cover in Your Video
+You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
 
-Please structure your walkthrough to cover the following points:
-
-1.  **Project Demonstration (The "What")**
-    *   Start with a brief tour of the finished project.
-    *   Show the main features in action and demonstrate that the core requirements of the task have been met.
-    *   Walk us through the primary user flow or interaction path.
-
-2.  **Approach & Architecture (The "Why")**
-    *   Briefly explain your interpretation of the task's main challenge.
-    *   Describe the overall architecture or approach you took and, most importantly, **why you chose it**. (e.g., Why did you structure your code this way? What was your strategy for the most complex part?).
-
-3.  **Technical Highlights (The "How")**
-    *   Highlight 1-2 key technical decisions you made. You don't need to explain your entire codebase.
-    *   **Good topics to mention:**
-        *   Your choice of a key library, framework, or technology and the reason behind it.
-        *   A design pattern or code structure you implemented (e.g., component architecture, state management, API design).
-        *   How you solved a specific technical problem, like performance optimization, data handling, or a complex algorithm.
-    *   Feel free to show a specific code snippet you are proud of and briefly explain its purpose.
-
-4.  **AI Tool Usage**
-    *   Please state whether you used AI tools (e.g., GitHub Copilot, ChatGPT) while working on the project.
-    *   If you did, briefly mention which tools you used and for what purpose (e.g., "for generating boilerplate code," "for brainstorming solutions," or "for debugging a specific issue").
-
-5.  **Reflection (Optional but Encouraged)**
-    *   Briefly mention any potential limitations of your current solution or what you would improve or add if you had more time. This demonstrates foresight and a good understanding of trade-offs.
-
-We are excited to see your interpretation and how you tackle the challenge.
+To learn React, check out the [React documentation](https://reactjs.org/).
