@@ -124,8 +124,9 @@ const CustomCursor: React.FC = () => {
         gsap.to(cursorRef.current, {
           x: e.clientX,
           y: e.clientY,
-          duration: 0.15,
-          ease: "power2.out"
+          duration: 0.1,
+          ease: "power2.out",
+          overwrite: "auto" // Prevent conflicting animations
         });
       }
     };
@@ -170,30 +171,50 @@ const CustomCursor: React.FC = () => {
       const isInteractive = target.matches('button, a, [role="button"], .navigation-dot, .close-btn, .hidden-element, input, select, textarea, [tabindex], .nav-button, .read-button, .achievement, .bust-container') || 
                            target.closest('button, a, [role="button"], .navigation-dot, .close-btn, .hidden-element, .nav-button, .read-button, .achievement, .bust-container');
       
-      if (isInteractive && !isHovered) {
-        setIsHovered(true);
-      } else if (!isInteractive && isHovered) {
+      setIsHovered(!!isInteractive);
+    };
+
+    const handleDocumentMouseOut = (e: MouseEvent) => {
+      const target = e.target as Element;
+      const relatedTarget = e.relatedTarget as Element;
+      
+      // Check if we're leaving an interactive element
+      const leavingInteractive = target.matches('button, a, [role="button"], .navigation-dot, .close-btn, .hidden-element, input, select, textarea, [tabindex], .nav-button, .read-button, .achievement, .bust-container') || 
+                                target.closest('button, a, [role="button"], .navigation-dot, .close-btn, .hidden-element, .nav-button, .read-button, .achievement, .bust-container');
+      
+      // Check if we're entering another interactive element
+      const enteringInteractive = relatedTarget && (
+        relatedTarget.matches('button, a, [role="button"], .navigation-dot, .close-btn, .hidden-element, input, select, textarea, [tabindex], .nav-button, .read-button, .achievement, .bust-container') || 
+        relatedTarget.closest('button, a, [role="button"], .navigation-dot, .close-btn, .hidden-element, .nav-button, .read-button, .achievement, .bust-container')
+      );
+      
+      // Only set to false if we're leaving an interactive element and not entering another one
+      if (leavingInteractive && !enteringInteractive) {
         setIsHovered(false);
       }
     };
 
     document.addEventListener('mouseover', handleDocumentMouseOver);
+    document.addEventListener('mouseout', handleDocumentMouseOut);
 
     // Hide default cursor
     document.body.style.cursor = 'none';
 
-    // Set initial cursor position
+    // Set initial cursor position to current mouse position or center of screen
     if (cursorRef.current) {
-      gsap.set(cursorRef.current, { x: 0, y: 0 });
+      const initialX = mousePos.current.x || window.innerWidth / 2;
+      const initialY = mousePos.current.y || window.innerHeight / 2;
+      gsap.set(cursorRef.current, { x: initialX, y: initialY });
     }
 
     return () => {
       document.removeEventListener('mousemove', handleMouseMove);
       document.removeEventListener('click', handleClick);
       document.removeEventListener('mouseover', handleDocumentMouseOver);
+      document.removeEventListener('mouseout', handleDocumentMouseOut);
       document.body.style.cursor = 'auto';
     };
-  }, [isHovered]);
+  }, []);
 
   return (
     <CursorContainer>

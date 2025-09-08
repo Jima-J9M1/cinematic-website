@@ -150,8 +150,8 @@ const Navigation: React.FC<NavigationProps> = ({ onScroll }) => {
       <NavigationContainer>
         <NavButton 
           direction="left" 
-          onClick={() => onScroll('down')}
-          aria-label="Scroll down"
+          onClick={() => onScroll('up')}
+          aria-label="Previous section"
         >
           <span className="arrow">←</span>
           <span className="label">Prev</span>
@@ -159,8 +159,8 @@ const Navigation: React.FC<NavigationProps> = ({ onScroll }) => {
         
         <NavButton 
           direction="right" 
-          onClick={() => onScroll('up')}
-          aria-label="Scroll up"
+          onClick={() => onScroll('down')}
+          aria-label="Next section"
         >
           <span className="arrow">→</span>
           <span className="label">Next</span>
